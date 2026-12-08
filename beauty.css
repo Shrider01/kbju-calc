@@ -1,0 +1,221 @@
+body {
+    font-family: "Jost", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    background-color: #f4f4f9;
+    color: #080808;
+    margin: 0%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+body > * {
+    max-width: 800px;
+    width: 100%;
+}
+header {
+    background-color: #b00000;
+    color: aliceblue;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+h1 {
+    margin: 0 0 10px;
+}
+h2 {
+    margin: 0;
+    opacity: 0.9;
+}
+h3 {
+    color: #b00000;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #b00000;
+    padding-bottom: 5px;
+}
+.input-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+label {
+    width: 200px;
+}
+#label-male {
+    width: 70px
+}
+#label-female {
+    width: auto;
+}
+input[type="number"] {
+    padding: 8px 12px;
+    border: 1px solid aliceblue;
+    border-radius: 10px;
+    font-family: "Jost", sans-serif;
+    font-size: 14px;
+    width: 150px;
+    transition: border-color 0.3s;
+}
+input[type="number"]:focus {
+    outline: none;
+    border-color: #b00000; 
+}
+button {
+    background-color: #b00000;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 20px;
+    font-family: "Jost", sans-serif;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.2s;
+}
+button:hover {
+    background-color: #c50404; 
+}
+#personal-section {
+    display: flex;
+}
+#personal-fields {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Равномерно распределяет строки по вертикали */
+}
+#personal-fields .input-row {
+    margin-bottom: 0;
+}
+#fat-block p {
+    margin: 0 0 10px 0; 
+}
+table {
+    width: 100%;
+    background-color: white;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    border-collapse: collapse;
+}
+#calc-table td:first-child {
+    text-align: left;
+    padding-left: 20px; 
+}
+table tr:last-child td {
+    border-bottom: none;
+}
+th {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    background-color: #b00000;
+    color: white;
+}
+.label-table {
+    color: #494949;
+    border-bottom: 2px solid #494949;
+}
+.color-table th {
+    background-color: #494949;
+}
+td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+.split-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    margin-top: 25px;
+}
+.split-section h3 {
+    margin-top: 0;
+}
+.split-main {
+    flex: 1;
+}
+.split-side {
+    flex: 1;
+}
+.split-section th, 
+.split-section td {
+    padding: 10px 8px;
+    font-size: 14px;
+}
+#note {
+    margin: 0;
+    font-size: 14px;
+    color: #494949;
+}
+
+#male-img, #female-img {
+    max-width: 300px;
+    height: 340px;
+    margin: 0;
+    border-radius: 8px;
+}
+#female-img {
+    display: none;
+}
+.female-row {
+    display: none;
+}
+button.info-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0 0 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 50%;
+    background-color: #e2e2e8;
+    color: #494949;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+button.info-btn:hover {
+    background-color: #b00000;
+    color: #ffffff;
+}
+.tooltip-box {
+    max-width: 320px;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background-color: #ffffff;
+    color: #080808;
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: left;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+.tooltip-box a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #b00000;
+}
+@media (max-width: 768px) {
+    #personal-section,
+    .split-section {
+        flex-direction: column;
+        gap: 20px;
+    }
+    #personal-fields .input-row {
+        margin-bottom: 15px;
+    }
+    .split-main,
+    .split-side {
+        width: 100%;
+    }
+}

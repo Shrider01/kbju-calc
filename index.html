@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Shrider_01">
+    <title>Калькулятор КБЖУ</title>
+    <link rel="stylesheet" href="beauty.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Калькулятор КБЖУ</h1>
+        <h2>Расчёт суточного расхода калорий по научным формулам</h2>
+    </header>
+
+    <h3>Личные данные</h3>
+    <div id="personal-section">
+        <div id="personal-fields">
+            <div class="input-row">
+                <label for="yo">Возраст:</label>
+                <input type="number" name="yo" id="yo" placeholder="20">
+            </div>
+            <div class="input-row">
+                <label>Пол:</label>
+                <input type="radio" name="gender" id="male" value="male" checked>
+                <label for="male" id="label-male">Мужской</label>
+                <input type="radio" name="gender" id="female" value="female">
+                <label for="female">Женский</label>
+            </div>
+            <div class="input-row">
+                <label for="weight">Вес (кг):</label>
+                <input type="number" name="weight" id="weight" placeholder="70">
+            </div>
+            <div class="input-row">
+                <label for="height">Рост (см):</label>
+                <input type="number" name="height" id="height" placeholder="175">
+            </div>
+            <div class="input-row">
+                <label for="perc">Процент подкожного жира:</label>
+                <input type="number" name="perc" id="perc" placeholder="15">
+            </div>
+        </div>
+        <div id="fat-block">
+            <p>Разный процент подкожного жира:</p>
+            <img src="perc-man.png" alt="Разный процент жира у мужчин" id="male-img"> 
+            <img src="perc-woman.jpg" alt="Разный процент жира у женщин" id="female-img">
+        </div>
+    </div>
+
+    <h3>Силовые тренировки</h3>
+    <div class="input-row">
+        <label for="trains-in-week">Количество тренировок в неделю</label>
+        <input type="number" name="trains-in-week" id="trains-in-week" placeholder="3">
+    </div>
+    <div class="input-row">
+        <label for="train-duration">Длительность тренировки (мин)</label>
+        <input type="number" name="train-duration" id="train-duration" placeholder="90">
+    </div>
+
+    <h3>Кардиотренировки</h3>
+    <div class="input-row">
+        <label for="cardio-in-week">Количество кардио в неделю</label>
+        <input type="number" name="cardio-in-week" id="cardio-in-week" placeholder="1">
+    </div>
+    <div class="input-row">
+        <label for="cardio-duration">Длительность кардио (мин)</label>
+        <input type="number" name="cardio-duration" id="cardio-duration" placeholder="60">
+    </div>
+
+    <h3>Ежедневная активность</h3>
+    <div class="input-row">
+        <label for="steps-in-day">Количество шагов в день</label>
+        <input type="number" name="steps-in-day" id="steps-in-day" placeholder="10000">
+    </div>
+    <button type="button" onclick="calculate()">Рассчитать</button>
+    
+    <h3 class="label-table">Расчёты</h3>
+    <table class="color-table" id="calc-table">
+        <tr>
+            <th>Параметр</th>
+            <th>Значение</th>
+            <th>Единица измерения</th>
+        </tr>
+        <tr>
+            <td>
+                Сухая масса тела
+                <button type="button" class="info-btn" popovertarget="tip-lbm">?</button>
+                <div id="tip-lbm" popover class="tooltip-box">
+                    <b>Масса тела без учёта жира</b> (мышцы, кости, органы, вода). Используется для более точного расчёта базового обмена.<br><br>
+                    <b>Формула:</b> Вес * (1 - % жира / 100)
+                </div>
+            </td>
+            <td id="res-lbm">0</td>
+            <td>кг</td>
+        </tr>
+        <tr>
+            <td>
+                Базовый обмен веществ
+                <button type="button" class="info-btn" popovertarget="tip-bmr">?</button>
+                <div id="tip-bmr" popover class="tooltip-box">
+                    <b>BMR (Basal Metabolic Rate)</b> — энергия, которую организм тратит в полном покое на поддержание жизни.<br><br>
+                    <b>Формула Katch-McArdle:</b> 370 + (21.6 * Сухая масса тела). Считается самой точной, когда известен процент жира.<br>
+                    <a href="https://nih.gov" target="_blank" rel="noopener">Исследование (PubMed)</a>
+                </div>
+            </td>
+            <td id="res-bmr">0</td>
+            <td>ккал</td>
+        </tr>
+        <tr>
+            <td>
+                Расход энергии за одну силовую тренировку
+                <button type="button" class="info-btn" popovertarget="tip-str-sess">?</button>
+                <div id="tip-str-sess" popover class="tooltip-box">
+                    Средний расход энергии при работе с отягощениями умеренной и высокой интенсивности (включая паузы отдыха между подходами).<br><br>
+                    <b>Формула:</b> 0.1 * Вес (кг) * Длительность (мин)<br>
+                    <a href="https://pacompendium.com" target="_blank" rel="noopener">Compendium of Physical Activities</a>
+                </div>
+            </td>
+            <td id="res-strength-session">0</td>
+            <td>ккал</td>
+        </tr>
+        <tr>
+            <td>
+                Расход энергии в день (силовая)
+                <button type="button" class="info-btn" popovertarget="tip-str-day">?</button>
+                <div id="tip-str-day" popover class="tooltip-box">
+                    Расход от всех силовых тренировок за неделю, равномерно распределённый на 7 дней для расчёта средней суточной нормы калорий.<br><br>
+                    <b>Формула:</b> (Расход за 1 тренировку * Тренировок в неделю) / 7
+                </div>
+            </td>
+            <td id="res-strength-day">0</td>
+            <td>ккал/день</td>
+        </tr>
+        <tr>
+            <td>
+                Расход энергии на 1000 шагов
+                <button type="button" class="info-btn" popovertarget="tip-1000-steps">?</button>
+                <div id="tip-1000-steps" popover class="tooltip-box">
+                    Зависит от веса тела и пола (в среднем ~40 ккал для мужчин весом 70 кг и ~38 ккал для женщин, пропорционально масштабируется на ваш вес).<br><br>
+                    <b>Источник:</b> Уравнения энергозатрат при ходьбе <a href="https://acsm.org" target="_blank" rel="noopener">ACSM</a>
+                </div>
+            </td>
+            <td id="res-kcal-per-1000-steps">0</td>
+            <td>ккал</td>
+        </tr>
+        <tr>
+            <td>
+                Расход энергии в день (шаги)
+                <button type="button" class="info-btn" popovertarget="tip-steps-day">?</button>
+                <div id="tip-steps-day" popover class="tooltip-box">
+                    <b>NEAT (бытовая активность)</b> — расход энергии вне тренировок. Количество шагов используется как самый точный и объективный показатель бытовой активности.<br><br>
+                    <b>Формула:</b> (Шаги в день / 1000) * Расход на 1000 шагов
+                </div>
+            </td>
+            <td id="res-steps-day">0</td>
+            <td>ккал/день</td>
+        </tr>
+        <tr>
+            <td>
+                Расход энергии за одну кардиотренировку
+                <button type="button" class="info-btn" popovertarget="tip-cardio-sess">?</button>
+                <div id="tip-cardio-sess" popover class="tooltip-box">
+                    Расчёт для кардио умеренной интенсивности (быстрая ходьба в горку, степпер, лёгкий бег) с коэффициентом <strong>MET = 5.5</strong>.<br><br>
+                    <b>Формула ACSM:</b> 5.5 * Вес (кг) * (3.5 / 200) * Длительность (мин)<br>
+                    <a href="https://pacompendium.com" target="_blank" rel="noopener">Справочник коэффициентов MET</a>
+                </div>
+            </td>
+            <td id="res-cardio-session">0</td>
+            <td>ккал</td>
+        </tr>
+        <tr>
+            <td>
+                Расход энергии в день (кардио)
+                <button type="button" class="info-btn" popovertarget="tip-cardio-day">?</button>
+                <div id="tip-cardio-day" popover class="tooltip-box">
+                    Расход от всех кардио-сессий за неделю, пересчитанный на один день для формирования общей суточной калорийности.<br><br>
+                    <b>Формула:</b> (Расход за 1 кардио * Кардио в неделю) / 7
+                </div>
+            </td>
+            <td id="res-cardio-day">0</td>
+            <td>ккал/день</td>
+        </tr>
+    </table>
+
+    <h2>Итоговые результаты</h2>
+    <h3>Поддержка</h3>
+    <table>
+        <tr>
+            <th>Калории</th>
+            <th>Белки</th>
+            <th>Жиры</th>
+            <th>Углеводы</th>
+        </tr>
+        <tr>
+            <td id="norm-kcal">0</td>
+            <td id="norm-protein">0</td>
+            <td id="norm-fat">0</td>
+            <td id="norm-carbs">0</td>
+        </tr>
+    </table>
+
+    <div class="split-section">
+        <div class="split-main">
+            <h3>Дефицит</h3>
+            <div class="input-row">
+                <label for="perc-deficit">Процент дефицита:</label>
+                <input type="number" name="perc-deficit" id="perc-deficit" value="15">
+            </div>
+            <table>
+                <tr>
+                    <th>Калории</th>
+                    <th>Белки</th>
+                    <th>Жиры</th>
+                    <th>Углеводы</th>
+                </tr>
+                <tr>
+                    <td id="deficit-kcal">0</td>
+                    <td id="deficit-protein">0</td>
+                    <td id="deficit-fat">0</td>
+                    <td id="deficit-carbs">0</td>
+                </tr>
+            </table>
+            <i id="note">Размер процента дефицита также зависит от Ваших психологических особенностей (тяга к еде, привычка заедать стресс и т.д.).</i>
+        </div>
+
+        <div class="split-side">    
+            <h3 class="label-table">Какой процент дефицита выбрать:</h3>
+            <table class="color-table">
+                <tr>
+                    <th>%жира</th>
+                    <th>Дефицит в %</th>
+                </tr>
+                <tr class="male-row">
+                    <td>&gt;25%</td>
+                    <td>25-40%</td>
+                </tr>
+                <tr class="male-row">
+                    <td>15-25%</td>
+                    <td>15-25%</td>
+                </tr>
+                <tr class="male-row">
+                    <td>12-15%</td>
+                    <td>10-15%</td>
+                </tr>
+                <tr class="male-row">
+                    <td>8-12%</td>
+                    <td>10%</td>
+                </tr>
+                <tr class="female-row">
+                    <td>&gt;32%</td>
+                    <td>25-35%</td>
+                </tr>
+                <tr class="female-row">
+                    <td>25-32%</td>
+                    <td>15-25%</td>
+                </tr>
+                <tr class="female-row">
+                    <td>21-25%</td>
+                    <td>10-15%</td>
+                </tr>
+                <tr class="female-row">
+                    <td>18-21%</td>
+                    <td>10%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="split-section">
+        <div class="split-main">
+            <h3>Профицит</h3>
+            <div class="input-row">
+                <label for="perc-profit">Процент профицита:</label>
+                <input type="number" name="perc-profit" id="perc-profit" value="15">
+            </div>
+
+            <table>
+                <tr>
+                    <th>Калории</th>
+                    <th>Белки</th>
+                    <th>Жиры</th>
+                    <th>Углеводы</th>
+                </tr>
+                <tr>
+                    <td id="profit-kcal">0</td>
+                    <td id="profit-protein">0</td>
+                    <td id="profit-fat">0</td>
+                    <td id="profit-carbs">0</td>
+                </tr>
+            </table>
+        </div>
+        <div class="split-side">
+            <h3 class="label-table">Какой процент профицита выбрать:</h3>
+            <table class="color-table">
+                <tr>
+                    <th>Уровень</th>
+                    <th>Минимум жира</th>
+                    <th>Золотая середина</th>
+                    <th>Грязный набор</th>
+                </tr>
+                <tr>
+                    <td>Новичок</td>
+                    <td>10%</td>
+                    <td>12-20%</td>
+                    <td>&gt;25%</td>
+                </tr>
+                <tr>
+                    <td>Средний</td>
+                    <td>5-10%</td>
+                    <td>10-15%</td>
+                    <td>&gt;20%</td>
+                </tr>
+                <tr>
+                    <td>Опытный</td>
+                    <td>&lt;5%</td>
+                    <td>5-10%</td>
+                    <td>&gt;15%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <script src="script1.js"></script>
+</body>
+</html>
